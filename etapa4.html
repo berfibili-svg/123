@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etapa 4 - Encuentra tu emoji</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Pacifico', cursive;
+        background-color: #74c0fc; /* azul claro aesthetic */
+        overflow: hidden;
+        color: #fff;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 2.5em;
+        margin-top: 20px;
+        color: #1c7ed6;
+        text-shadow: 1px 1px 2px #ffffff66;
+    }
+
+    .emoji-container {
+        position: relative;
+        width: 100vw;
+        height: 90vh;
+    }
+
+    .emoji {
+        position: absolute;
+        cursor: pointer;
+        transition: transform 0.3s, filter 0.3s;
+        user-select: none;
+    }
+
+    .emoji:hover {
+        transform: scale(1.5);
+        filter: drop-shadow(0 0 5px #00000033);
+    }
+
+    .special {
+        font-size: 2rem; /* un poco más pequeño */
+        animation: bounce 1s infinite alternate;
+        top: 10px !important;
+        right: 10px !important;
+        position: absolute;
+    }
+
+    @keyframes bounce {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-10px); }
+    }
+</style>
+</head>
+<body>
+<h1>💙 Encuentra el emoji que más te define 💙</h1>
+
+<div class="emoji-container" id="emojiContainer"></div>
+
+<script>
+const container = document.getElementById('emojiContainer');
+
+// Lista de emojis para la pantalla
+const emojis = ["🎂","📨","❤️","🎉","🎈","🍰","🍬","🪅","🥳","🍭","🍪","🧁","🎊","💌","💙"];
+const totalEmojis = 300; // cantidad de emojis
+const specialEmojiChar = "🥸"; // emoji clave para etapa5
+
+// Mensajes de amor hacia Moha
+const mensajes = [
+    "💖 eres el mejor",
+    "❤️ Te amo, Moha",
+    "💌 seni seviyorum",
+    "🥰 hayati",
+    "💕 vamos a disfrutar mucho juntos amor",
+    "💞 me estoy quedandndo sin ideas te adoro",
+    "💖 Cada día te quiero más",
+    "💓 felicidades una vez mas vida mia",
+    "💗 Siempre juntos, Mohaeres mi mejor amigo"
+];
+
+// Generar emojis normales
+for(let i=0; i<totalEmojis; i++){
+    const emojiChar = emojis[Math.floor(Math.random()*emojis.length)];
+    const emojiEl = document.createElement('div');
+    emojiEl.classList.add('emoji');
+    emojiEl.textContent = emojiChar;
+
+    // Tamaño aleatorio
+    const size = Math.random()*2+1; // 1rem a 3rem
+    emojiEl.style.fontSize = size+"rem";
+
+    // Posición aleatoria
+    const top = Math.random()*85 + 5;
+    const left = Math.random()*90 + 5;
+    emojiEl.style.top = top + "vh";
+    emojiEl.style.left = left + "vw";
+
+    // Mensaje al click
+    const msg = mensajes[Math.floor(Math.random()*mensajes.length)];
+    emojiEl.addEventListener('click', ()=> alert(msg));
+
+    container.appendChild(emojiEl);
+}
+
+// Emoji especial en esquina superior derecha
+const specialEl = document.createElement('div');
+specialEl.classList.add('emoji','special');
+specialEl.textContent = specialEmojiChar;
+specialEl.addEventListener('click', ()=>{
+    window.location.href = "etapa5.html";
+});
+container.appendChild(specialEl);
+</script>
+</body>
+</html>

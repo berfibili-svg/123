@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Amor - Etapa 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #fff0f5;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255,105,180,0.5);
+            position: relative;
+        }
+
+        h1 {
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        .cajitas {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 10px;
+        }
+
+        .caja {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ff69b4;
+            background-color: #fff0f5;
+            font-size: 30px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            transition: 0.3s all;
+        }
+
+        .caja.acertada {
+            background-color: #ffb6c1;
+            border-color: #ff1493;
+            color: #ff1493;
+        }
+
+        .input-section {
+            margin: 15px 0;
+        }
+
+        input {
+            width: 50px;
+            font-size: 24px;
+            text-align: center;
+            border-radius: 5px;
+            border: 2px solid #ff69b4;
+            padding: 2px;
+        }
+
+        button {
+            padding: 5px 10px;
+            font-size: 16px;
+            margin-left: 5px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff1493;
+        }
+
+        #mensaje {
+            font-size: 18px;
+            margin-top: 10px;
+            min-height: 24px;
+        }
+
+        #fallos {
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        /* Ahorcado CSS */
+        .ahorcado {
+            position: relative;
+            width: 150px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        /* Poste */
+        .poste {
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            width: 10px;
+            height: 180px;
+            background-color: #ff69b4;
+        }
+
+        .barra {
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 100px;
+            height: 10px;
+            background-color: #ff69b4;
+        }
+
+        .soga {
+            position: absolute;
+            top: 10px;
+            left: 110px;
+            width: 2px;
+            height: 30px;
+            background-color: #ff69b4;
+        }
+
+        /* Partes del muñeco */
+        .cabeza, .cuerpo, .brazoIzq, .brazoDer, .piernaIzq, .piernaDer {
+            position: absolute;
+            display: none;
+        }
+
+        .cabeza {
+            top: 40px;
+            left: 95px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ff1493;
+        }
+
+        .cuerpo {
+            top: 70px;
+            left: 110px;
+            width: 4px;
+            height: 50px;
+            background-color: #ff1493;
+        }
+
+        .brazoIzq {
+            top: 80px;
+            left: 110px;
+            width: 40px;
+            height: 4px;
+            background-color: #ff1493;
+            transform: rotate(-45deg);
+            transform-origin: left center;
+        }
+
+        .brazoDer {
+            top: 80px;
+            left: 110px;
+            width: 40px;
+            height: 4px;
+            background-color: #ff1493;
+            transform: rotate(45deg);
+            transform-origin: left center;
+        }
+
+        .piernaIzq {
+            top: 120px;
+            left: 110px;
+            width: 40px;
+            height: 4px;
+            background-color: #ff1493;
+            transform: rotate(45deg);
+            transform-origin: left center;
+        }
+
+        .piernaDer {
+            top: 120px;
+            left: 110px;
+            width: 40px;
+            height: 4px;
+            background-color: #ff1493;
+            transform: rotate(-45deg);
+            transform-origin: left center;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💖 Juego de Amor 💖</h1>
+
+        <div class="cajitas" id="cajitas">
+            <div class="caja"></div>
+            <div class="caja"></div>
+            <div class="caja"></div>
+            <div class="caja"></div>
+            <div class="caja"></div>
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="letraInput" maxlength="1" placeholder="Escribe una letra">
+            <button id="comprobarBtn">Comprobar</button>
+        </div>
+
+        <p id="mensaje">💖 ¡Intenta adivinar la palabra!</p>
+        <p id="fallos">Fallos: 0 / 6</p>
+
+        <div class="ahorcado">
+            <div class="poste"></div>
+            <div class="barra"></div>
+            <div class="soga"></div>
+            <div class="cabeza"></div>
+            <div class="cuerpo"></div>
+            <div class="brazoIzq"></div>
+            <div class="brazoDer"></div>
+            <div class="piernaIzq"></div>
+            <div class="piernaDer"></div>
+        </div>
+    </div>
+
+    <script>
+        const palabra = "TEAMO";
+        let aciertos = [false,false,false,false,false];
+        let fallos = 0;
+        const maxFallos = 6;
+
+        const cajitas = document.querySelectorAll(".caja");
+        const mensaje = document.getElementById("mensaje");
+        const fallosP = document.getElementById("fallos");
+        const input = document.getElementById("letraInput");
+        const btn = document.getElementById("comprobarBtn");
+
+        const partes = [
+            document.querySelector(".cabeza"),
+            document.querySelector(".cuerpo"),
+            document.querySelector(".brazoIzq"),
+            document.querySelector(".brazoDer"),
+            document.querySelector(".piernaIzq"),
+            document.querySelector(".piernaDer")
+        ];
+
+        btn.addEventListener("click", comprobarLetra);
+        input.addEventListener("keypress", e => {
+            if(e.key === "Enter") comprobarLetra();
+        });
+
+        function comprobarLetra(){
+            let letra = input.value.toUpperCase();
+            input.value = "";
+
+            if(!letra.match(/[A-Z]/)){
+                mensaje.textContent = "❌ Solo letras válidas";
+                return;
+            }
+
+            let acerto = false;
+            for(let i=0;i<palabra.length;i++){
+                if(palabra[i]===letra && !aciertos[i]){
+                    aciertos[i]=true;
+                    cajitas[i].textContent=letra;
+                    cajitas[i].classList.add("acertada");
+                    acerto=true;
+                }
+            }
+
+            if(acerto){
+                mensaje.textContent = "❤️ Muy bien, amor";
+            } else {
+                fallos++;
+                mensaje.textContent = "💔 Lo intentaste, te amo";
+                fallosP.textContent = `Fallos: ${fallos} / ${maxFallos}`;
+                mostrarParte();
+            }
+
+            if(aciertos.every(Boolean)){
+                mensaje.textContent="🎉 ¡Ganaste, amor! Redirigiendo...";
+                setTimeout(()=>window.location.href="etapa4.html",1500);
+            }
+
+            if(fallos>=maxFallos){
+                mensaje.textContent=`😢 ¡Perdiste! La palabra era ${palabra}. Redirigiendo...`;
+                setTimeout(()=>window.location.href="etapa4.html",1500);
+            }
+        }
+
+        function mostrarParte(){
+            if(fallos<=partes.length){
+                partes[fallos-1].style.display="block";
+            }
+        }
+
+    </script>
+</body>
+</html>

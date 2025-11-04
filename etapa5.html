@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etapa 5 - Juego de Memoria</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Pacifico', cursive;
+        background-color: #f5f5dc; /* beige claro */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        color: #5c4033; /* marrón suave */
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 2.5em;
+        text-align: center;
+        color: #8b5e3c;
+        text-shadow: 1px 1px 2px #ffffff66;
+    }
+
+    #game {
+        display: grid;
+        grid-template-columns: repeat(3, 120px);
+        grid-gap: 20px;
+        margin-top: 40px;
+    }
+
+    .card {
+        width: 120px;
+        height: 120px;
+        background-color: #fff8dc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        cursor: pointer;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.3s, background-color 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+        display: none;
+    }
+
+    .card.flipped img {
+        display: block;
+    }
+
+    .card.matched img {
+        border: 3px solid #d2b48c;
+        transform: scale(1.05);
+    }
+
+    #message {
+        margin-top: 30px;
+        font-size: 1.5em;
+        text-align: center;
+        color: #6b4f3c;
+    }
+</style>
+</head>
+<body>
+<h1>🧸 Juego de Memoria - Encuentra las Fotos 🧸</h1>
+<div id="game"></div>
+<div id="message"></div>
+
+<script>
+// Fotos: reemplaza "foto1.jpg", "foto2.jpg", "foto3.jpg" con tus fotos reales
+const photos = [
+    {src: "moha1.jpg", msg: "💖 Eres el amor de mi vida, Moha!"},
+    {src: "moha2.jpg", msg: "💌 Siempre contigo!"},
+    {src: "moha3.jpg", msg: "🥰 Contigo todo es mejor!"}
+];
+
+const gameContainer = document.getElementById('game');
+const messageEl = document.getElementById('message');
+
+// Crear array duplicando los pares y mezclar
+let cardsArray = [];
+photos.forEach(photo => {
+    cardsArray.push({...photo});
+    cardsArray.push({...photo});
+});
+cardsArray = cardsArray.sort(() => Math.random() - 0.5);
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let matches = 0;
+
+// Crear tarjetas
+cardsArray.forEach(item => {
+    const card = document.createElement('div');
+    card.classList.add('card');
+
+    const img = document.createElement('img');
+    img.src = item.src;
+    card.appendChild(img);
+    card.dataset.msg = item.msg;
+    card.dataset.src = item.src;
+
+    card.addEventListener('click', () => {
+        if(lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+        card.classList.add('flipped');
+        alert(card.dataset.msg);
+
+        if(!firstCard) {
+            firstCard = card;
+        } else {
+            secondCard = card;
+            lockBoard = true;
+
+            if(firstCard.dataset.src === secondCard.dataset.src){
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                firstCard = null;
+                secondCard = null;
+                lockBoard = false;
+                matches +=1;
+
+                if(matches === photos.length){
+                    messageEl.innerHTML = "🎉 Eres muyyyy listo, cumpleañero 🎉";
+                    setTimeout(() => {
+                        window.location.href = "etapa6.html";
+                    }, 2000);
+                }
+            } else {
+                setTimeout(() => {
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    firstCard = null;
+                    secondCard = null;
+                    lockBoard = false;
+                }, 800);
+            }
+        }
+    });
+
+    gameContainer.appendChild(card);
+});
+</script>
+</body>
+</html>

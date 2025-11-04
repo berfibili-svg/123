@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atrapa la Estrella</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #ffe4b5; /* fondo inicial */
+    font-family: 'Pacifico', cursive;
+    transition: background 1s ease;
+  }
+
+  #player {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+  }
+
+  #star {
+    position: absolute;
+    bottom: 20px;
+    left: 20%;
+    font-size: 3rem;
+    color: #ffd700;
+  }
+
+  #message {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.8rem;
+    color: #ff1493;
+  }
+
+  #nightSky {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #1b263b 100%);
+    z-index: -1;
+  }
+
+  .starNight {
+    position: absolute;
+    color: #ffffff;
+    font-size: 20px;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+  }
+</style>
+</head>
+<body>
+
+<div id="player">🥸</div>
+<div id="star">🌟</div>
+<div id="message">¡Mueve a tu personaje y toca la estrella! ⭐</div>
+<div id="nightSky"></div>
+
+<script>
+const player = document.getElementById('player');
+const star = document.getElementById('star');
+const message = document.getElementById('message');
+const nightSky = document.getElementById('nightSky');
+
+let playerX = window.innerWidth / 2;
+const playerSpeed = 20;
+let gameEnded = false;
+
+// Control horizontal del jugador
+document.addEventListener('keydown', (e) => {
+  if (gameEnded) return;
+  if (e.key === 'ArrowLeft' || e.key === 'a') playerX -= playerSpeed;
+  if (e.key === 'ArrowRight' || e.key === 'd') playerX += playerSpeed;
+
+  if (playerX < 0) playerX = 0;
+  if (playerX > window.innerWidth - 50) playerX = window.innerWidth - 50;
+
+  player.style.left = playerX + 'px';
+});
+
+// Detectar colisión en la misma línea
+function detectCollision() {
+  if (gameEnded) return;
+  const playerRect = player.getBoundingClientRect();
+  const starRect = star.getBoundingClientRect();
+
+  // Comparar horizontales porque están en la misma línea
+  if (
+    playerRect.right >= starRect.left &&
+    playerRect.left <= starRect.right
+  ) {
+    gameEnded = true;
+    message.textContent = "¡Acertaste! Ahora te debo 26 besos 😘💖";
+    star.style.display = 'none';
+    // Cambiar fondo a noche estrellada
+    nightSky.style.display = 'block';
+    // Generar algunas estrellas parpadeantes
+    for(let i=0;i<50;i++){
+      const s = document.createElement('div');
+      s.classList.add('starNight');
+      s.textContent = '⭐';
+      s.style.left = Math.random()*window.innerWidth + 'px';
+      s.style.top = Math.random()*window.innerHeight + 'px';
+      s.style.fontSize = (10+Math.random()*20)+'px';
+      nightSky.appendChild(s);
+    }
+
+    // Redirigir a la siguiente etapa después de 3 segundos
+    setTimeout(()=>{
+      window.location.href = "etapa7.html";
+    }, 3000);
+  }
+
+  requestAnimationFrame(detectCollision);
+}
+
+detectCollision();
+</script>
+
+</body>
+</html>
